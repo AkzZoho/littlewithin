@@ -1,0 +1,10 @@
+{
+  "name": "littlewithin-pregnancy-sync",
+  "private": true,
+  "main": "index.cjs",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "express": "^5.2.1",
+    "zcatalyst-sdk-node": "3.4.0"
+  }
+}

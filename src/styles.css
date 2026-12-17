@@ -63,6 +63,9 @@ section[id] { scroll-margin-top: 25px; }
 .site-header nav a { text-decoration: none; color: var(--muted); padding-block: 27px; position: relative; white-space: nowrap; }
 .site-header nav a[aria-current] { color: var(--accent-dark); }
 .site-header nav a[aria-current]::after { position: absolute; bottom: 14px; left: 50%; width: 4px; height: 4px; border-radius: 50%; background: #af82ba; content: ""; }
+.header-actions { justify-self: end; display: flex; align-items: center; gap: 6px; }
+.header-actions a { text-decoration: none; }
+.account-notice { margin-top: 12px; color: var(--accent-dark); font-size: 13px; }
 .header-button { justify-self: end; display: inline-flex; align-items: center; gap: 8px; border: 1px solid #e5d8e7; background: #fffdfd; color: var(--accent-dark); border-radius: 10px; min-height: 40px; padding: 0 14px; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .header-button:hover, .icon-button:hover:not(:disabled) { background: #f4edf6; }
 
@@ -221,6 +224,10 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; }
   .footer-inner > span { order: 3; width: 100%; }
 }
 @media (max-width: 365px) {
+  .header-inner .brand { font-size: 18px; gap: 4px; }
+  .header-inner .brand-mark { width: 29px; height: 29px; }
+  .header-actions .header-button { min-height: 36px; padding-inline: 6px; }
+  .header-actions .header-button svg { display: none; }
   .page-width { width: calc(100% - 28px); }
   .viewer { height: 326px; }
   .viewer-toggles button span { display: none; }

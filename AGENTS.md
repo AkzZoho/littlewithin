@@ -1,7 +1,7 @@
 # LittleWithin project instructions
 
-- Use React, TypeScript, Vite, Tailwind CSS, and the existing Three.js integration. Keep the application free, usable without an account, and independent of a backend.
-- Keep pregnancy preferences in local IndexedDB. Never send pregnancy dates, health data, device IDs, or usage analytics to a server.
+- Use React, TypeScript, Vite, Tailwind CSS, and the existing Three.js integration. Keep the application free, usable without an account. Preserve the guest flow when account services are unavailable.
+- Keep guest preferences in local IndexedDB. Only save a pregnancy date to Catalyst when a signed-in user explicitly saves it to their own account. Never log or transmit dates to analytics.
 - Keep developmental content and model mappings separate from UI code. Follow [the medical content policy](docs/MEDICAL_CONTENT_POLICY.md) before changing estimates, milestones, measurements, or wording.
 - Use original or appropriately licensed model assets. Record provenance and review status in [the asset strategy](docs/ASSET_STRATEGY.md). An unreviewed asset must be labeled as illustrative. Never reuse an unrelated model to represent a new stage.
 - Preserve responsive and keyboard operation, reduced-motion support, readable contrast, and browsing without WebGL.

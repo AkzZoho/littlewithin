@@ -2,7 +2,7 @@
 
 **A little life. A beautiful journey.**
 
-LittleWithin is a free, private pregnancy companion for desktop, tablet, and mobile browsers. Explore all 40 gestational weeks, experience the original interactive week 20 illustration, or add an estimated due date or last menstrual period. Pregnancy dates stay in the current browser.
+LittleWithin is a free, private pregnancy companion for desktop, tablet, and mobile browsers. Explore all 40 gestational weeks, experience the original interactive week 20 illustration, or add an estimated due date or last menstrual period. Guest pregnancy dates stay in the current browser. Deployments configured for account sync let a signed-in user explicitly save a date to their Catalyst account.
 
 ## Develop locally
 
@@ -41,6 +41,7 @@ On a supported browser, choose **Install LittleWithin** or use the browser’s i
 - [Roadmap](docs/ROADMAP.md)
 - [Asset strategy](docs/ASSET_STRATEGY.md)
 - [Catalyst Slate deployment](docs/CATALYST_DEPLOYMENT.md)
+- [Catalyst account sync](docs/CATALYST_ACCOUNT_SYNC.md)
 - [Medical content policy](docs/MEDICAL_CONTENT_POLICY.md)
 
 LittleWithin is for education only. Pregnancy dates are estimates and the developmental summaries and figures are pending clinical review.

@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "source": "functions",
+    "targets": ["pregnancy_sync"],
+    "ignore": []
+  }
+}
