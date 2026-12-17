@@ -7,6 +7,7 @@ import { DateDialog } from './components/DateDialog'
 import { Viewer } from './components/Viewer'
 import { developmentReferences, weeks } from './data/weeks'
 import { estimatePregnancy, formatDate, trimesterFor, type PregnancyPreference } from './lib/pregnancy'
+import { hasCatalystAccount, readCatalystAccount, signInUrl, type CatalystAccount } from './lib/catalystAuth'
 import { readPreference, savePreference } from './lib/preferences'
 
 type InstallPrompt = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }
@@ -21,6 +22,11 @@ export default function App() {
   const [preference, setPreference] = useState<PregnancyPreference | null>(null)
   const [week, setWeek] = useState(20)
   const [dateOpen, setDateOpen] = useState(false)
+  const [account, setAccount] = useState<CatalystAccount | null>(null)
+  const [deviceDate, setDeviceDate] = useState<PregnancyPreference | null>(null)
+  const [accountLoading, setAccountLoading] = useState(hasCatalystAccount)
+  const [accountMessage, setAccountMessage] = useState('')
+  const [signingOut, setSigningOut] = useState(false)
   const [installPrompt, setInstallPrompt] = useState<InstallPrompt | null>(null)
   const [installHelp, setInstallHelp] = useState(false)
   const [activeNav, setActiveNav] = useState('journey')
@@ -32,12 +38,29 @@ export default function App() {
 
   useEffect(() => {
     let active = true
-    void readPreference().then((saved) => {
-      if (!active || interacted.current || !saved) return
-      setPreference(saved)
-      const restored = estimatePregnancy(saved)
-      if (restored) setWeek(Math.max(1, Math.min(40, restored.weeks)))
-    }).catch(() => { /* Browsing remains available without IndexedDB. */ })
+    async function restorePreference() {
+      const signedIn = await readCatalystAccount().catch(() => {
+        if (active) setAccountMessage('Sign-in is unavailable. Dates saved now stay in this browser.')
+        return null
+      })
+      if (!active) return
+      setAccount(signedIn)
+      try {
+        const local = await readPreference().catch(() => undefined)
+        const saved = signedIn ? await signedIn.read() : local
+        if (!active) return
+        setDeviceDate(local ?? null)
+        if (!saved) return
+        setPreference(saved)
+        const restored = estimatePregnancy(saved)
+        if (!interacted.current && restored) setWeek(Math.max(1, Math.min(40, restored.weeks)))
+      } catch {
+        if (active && signedIn) setAccountMessage('Your synced date could not load. Try reloading when you’re online.')
+      } finally {
+        if (active) setAccountLoading(false)
+      }
+    }
+    void restorePreference()
 
     function installReady(event: Event) {
       event.preventDefault()
@@ -79,11 +102,27 @@ export default function App() {
   }
 
   async function changePreference(value: PregnancyPreference | null) {
-    await savePreference(value)
+    if (account) await account.save(value)
+    else {
+      await savePreference(value)
+      setDeviceDate(value)
+    }
     interacted.current = true
     setPreference(value)
     const updated = value && estimatePregnancy(value)
     if (updated) selectWeek(updated.weeks)
+  }
+
+  async function signOut() {
+    if (!account) return
+    setSigningOut(true)
+    setDateOpen(false)
+    try {
+      await account.signOut()
+    } catch {
+      setSigningOut(false)
+      setAccountMessage('Sign-out did not finish. Please try again.')
+    }
   }
 
   async function install() {
@@ -109,14 +148,19 @@ export default function App() {
               onClick={() => setActiveNav('journey')}>My journey</a>
             <a href="#timeline" aria-current={activeNav === 'timeline' ? 'location' : undefined}
               onClick={() => setActiveNav('timeline')}>Week by week</a>
+            {hasCatalystAccount && (account
+              ? <button className="account-action" type="button" disabled={signingOut}
+                onClick={() => void signOut()}>Sign out</button>
+              : <a href={signInUrl}>Sign in</a>)}
           </nav>
-          <button type="button" className="header-button" onClick={() => setDateOpen(true)}>
+          <button type="button" className="header-button" disabled={accountLoading || signingOut} onClick={() => setDateOpen(true)}>
             <CalendarDays size={16} /><span>{preference ? 'Edit my dates' : 'Set my dates'}</span>
           </button>
         </div>
       </header>
 
       <main className="page-width" id="main-content">
+        {accountMessage && <p role="status">{accountMessage}</p>}
         <section id="journey" className="hero">
           <div className="hero-copy">
             <div className="eyebrow"><Sparkles size={15} /> YOUR PREGNANCY COMPANION</div>
@@ -130,7 +174,7 @@ export default function App() {
           <Viewer week={week} onSample={() => selectWeek(20)} />
         </section>
 
-        {estimate && <section className="pregnancy-summary" aria-label="Your estimated pregnancy">
+        {estimate && !signingOut && <section className="pregnancy-summary" aria-label="Your estimated pregnancy">
           <div><span>ESTIMATED GESTATIONAL AGE</span><strong>{estimate.weeks} weeks, {estimate.days} days</strong></div>
           <div><span>ESTIMATED DUE DATE</span><strong>{formatDate(estimate.dueDate)}</strong></div>
           <div><span>TIME TO ESTIMATED DUE DATE</span><strong>
@@ -216,7 +260,8 @@ export default function App() {
         {installHelp && <p className="page-width install-help" role="status">Use your browser’s <strong>Install app</strong> option. In Safari on iPhone or iPad, choose <strong>Share → Add to Home Screen</strong>.</p>}
       </footer>
 
-      {dateOpen && <DateDialog preference={preference} onClose={() => setDateOpen(false)} onSave={changePreference} />}
+      {dateOpen && <DateDialog preference={preference} synced={!!account} deviceDate={deviceDate}
+        onClose={() => setDateOpen(false)} onSave={changePreference} />}
     </>
   )
 }

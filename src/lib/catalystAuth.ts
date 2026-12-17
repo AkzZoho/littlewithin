@@ -1,0 +1,67 @@
+import { createCloudPreferences, type CatalystTable } from './catalystPreferences'
+
+interface CatalystSdk {
+  auth: {
+    isUserAuthenticated(): Promise<{ content: { user_id: string } }>
+    signOut(redirectUrl: string): void | Promise<unknown>
+  }
+  table: { tableId(name: string): CatalystTable }
+}
+
+declare global {
+  interface Window { catalyst?: CatalystSdk }
+}
+
+export const hasCatalystAccount = window.location.origin === 'https://littlewithin-dmwrkovt.onslate.com'
+export const signInUrl = '/__catalyst/auth/login'
+let sdkReady: Promise<CatalystSdk> | undefined
+
+function loadScript(src: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script')
+    const timeout = window.setTimeout(() => {
+      script.remove()
+      reject(new Error('Catalyst sign-in did not respond.'))
+    }, 8000)
+    script.src = src
+    script.onload = () => { window.clearTimeout(timeout); resolve() }
+    script.onerror = () => { window.clearTimeout(timeout); reject(new Error('Catalyst sign-in could not load.')) }
+    document.head.append(script)
+  })
+}
+
+async function loadSdk() {
+  await loadScript('https://static.zohocdn.com/catalyst/sdk/js/4.6.1/catalystWebSDK.js')
+  await loadScript('/__catalyst/sdk/init.js')
+  if (!window.catalyst) throw new Error('Catalyst sign-in is unavailable.')
+  return window.catalyst
+}
+
+export async function readCatalystAccount() {
+  if (!hasCatalystAccount) return null
+  const sdk = await (sdkReady ??= loadSdk())
+  async function currentUserId() {
+    const result = await sdk.auth.isUserAuthenticated()
+    if (typeof result.content.user_id !== 'string') throw new Error('Catalyst did not identify the signed-in account.')
+    return result.content.user_id
+  }
+
+  let userId: string
+  try {
+    userId = await currentUserId()
+  } catch (error) {
+    if (typeof error === 'object' && error && 'code' in error && error.code === 700) return null
+    throw error
+  }
+  const preferences = createCloudPreferences(sdk.table.tableId('PregnancyPreferences'), userId)
+  return {
+    read: preferences.read,
+    async save(preference: Parameters<typeof preferences.save>[0]) {
+      if (await currentUserId() !== userId) throw new Error('The signed-in account changed.')
+      await preferences.save(preference)
+    },
+    signOut: () => sdk.auth.signOut(window.location.origin + '/'),
+  }
+}
+
+export type CatalystAccount = NonNullable<Awaited<ReturnType<typeof readCatalystAccount>>>

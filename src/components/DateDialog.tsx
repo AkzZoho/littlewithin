@@ -4,11 +4,13 @@ import { estimatePregnancy, type DateMethod, type PregnancyPreference } from '..
 
 type Props = {
   preference: PregnancyPreference | null
+  synced?: boolean
+  deviceDate?: PregnancyPreference | null
   onClose: () => void
   onSave: (value: PregnancyPreference | null) => Promise<void>
 }
 
-export function DateDialog({ preference, onClose, onSave }: Props) {
+export function DateDialog({ preference, synced = false, deviceDate, onClose, onSave }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [method, setMethod] = useState<DateMethod>(preference?.method ?? 'edd')
   const [date, setDate] = useState(preference?.date ?? '')
@@ -26,7 +28,9 @@ export function DateDialog({ preference, onClose, onSave }: Props) {
       await onSave(value)
       onClose()
     } catch {
-      setError('This browser could not save your date. You can still explore every week.')
+      setError(synced
+        ? 'LittleWithin could not sync your date. Check your connection and try again.'
+        : 'This browser could not save your date. You can still explore every week.')
       setSaving(false)
     }
   }
@@ -56,6 +60,10 @@ export function DateDialog({ preference, onClose, onSave }: Props) {
         <span className="card-icon"><CalendarDays size={21} /></span>
         <h2 id="date-title">Make it your journey</h2>
         <p>Add a date to see an estimated pregnancy week and due date.</p>
+        {synced && !preference && deviceDate && <button type="button" className="text-button" disabled={saving}
+          onClick={() => { setMethod(deviceDate.method); setDate(deviceDate.date); setError('') }}>
+          Use the date saved in this browser
+        </button>}
         <form onSubmit={submit}>
           <fieldset disabled={saving}>
             <legend>Choose a date</legend>
@@ -81,12 +89,14 @@ export function DateDialog({ preference, onClose, onSave }: Props) {
           </fieldset>
           {error && <p id="date-error" role="alert" className="form-error">{error}</p>}
           <button type="submit" className="primary-button" disabled={saving}>
-            {saving ? 'Saving…' : 'Save my date'}
+            {saving ? 'Saving…' : synced ? 'Save and sync' : 'Save my date'}
           </button>
         </form>
         {preference && <button type="button" className="text-button" disabled={saving}
           onClick={() => void save(null)}>Remove saved date</button>}
-        <small><LockKeyhole size={14} /> Your date stays in this browser.</small>
+        <small><LockKeyhole size={14} /> {synced
+          ? 'Saving syncs this date to your LittleWithin account. You can remove it here.'
+          : 'Your date stays in this browser.'}</small>
       </div>
     </dialog>
   )

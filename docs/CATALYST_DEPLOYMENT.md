@@ -1,6 +1,6 @@
 # Deploy LittleWithin to Catalyst Slate
 
-Deployment requires explicit approval. The app is a static site and does not require Catalyst Functions, Data Store, or an API gateway.
+Deployment requires explicit approval. The Slate preview uses Hosted Authentication and Data Store for optional account sync. No Catalyst Functions or API Gateway routes are required.
 
 | Slate setting | Value |
 | --- | --- |
@@ -20,6 +20,14 @@ Deployment requires explicit approval. The app is a static site and does not req
 5. Keep `index.html` and `sw.js` revalidatable on each visit. Hashed files under `/assets/` and versioned model files can use longer cache lifetimes.
 
 The application currently uses the root path and hash links. If future client-side paths are added, configure the host to serve `/index.html` for app navigations. Preserve genuine missing-file responses for JavaScript, CSS, the manifest, worker, and model files. Host the PWA at the root of the Slate origin because its manifest and worker use root scope. Consult the [Catalyst Slate documentation](https://docs.catalyst.zoho.com/en/slate/help/) for current console labels.
+
+## Account sync on the Slate preview
+
+Enable Hosted Authentication in Development. Keep public signup disabled for this preview. Invite test users under the App User role.
+
+Create the `PregnancyPreferences` table with required VARCHAR columns `DateMethod` (8 characters) and `SourceDate` (10 characters). Set both built-in roles to User scope. Give App User only Select, Insert, Update and Delete permissions on this table, and leave the App Administrator role without table permissions. Apply the scopes before granting the permissions.
+
+Check with two invited test accounts and fictional dates. Confirm a signed-out browser cannot read data. Sign in as the first user, save a date, and sign in again on a second browser to verify it loads. Sign in as the second user and confirm that only their own data is visible. Remove the first user's date and confirm a new session displays no saved date. Verify a guest date stays on the device unless the user explicitly saves it to their account.
 
 ## Optional Stratus asset storage
 

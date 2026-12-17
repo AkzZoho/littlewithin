@@ -2,7 +2,7 @@
 
 **A little life. A beautiful journey.**
 
-LittleWithin is a free, private pregnancy companion for desktop, tablet, and mobile browsers. Explore all 40 gestational weeks, experience the original interactive week 20 illustration, or add an estimated due date or last menstrual period. Pregnancy dates stay in the current browser.
+LittleWithin is a free, private pregnancy companion for desktop, tablet, and mobile browsers. Explore all 40 gestational weeks, experience the original interactive week 20 illustration, or add an estimated due date or last menstrual period. Guest dates stay in the current browser. On the Catalyst preview, invited users can sign in and explicitly save a date to their account for use across devices.
 
 ## Develop locally
 
