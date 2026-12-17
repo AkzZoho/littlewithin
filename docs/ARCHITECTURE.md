@@ -1,6 +1,6 @@
 # Architecture
 
-LittleWithin is a static React and TypeScript PWA built by Vite and styled with Tailwind CSS and component styles. It runs without an API, Catalyst Functions, a database server, analytics, or an account system. The homepage and its section links share one route.
+LittleWithin is a static React and TypeScript PWA built by Vite and styled with Tailwind CSS and component styles. The guest experience runs without an API or accounts. The optional account-sync deployment uses Catalyst Hosted Authentication, an authenticated Advanced I/O function, and Catalyst Data Store. The app has no analytics. The homepage and its section links share one route.
 
 - `src/App.tsx` coordinates onboarding, the week selector, and the dashboard. The selected week is independent of the estimated age once a user starts browsing.
 - `src/lib/pregnancy.ts` uses calendar dates and assumes 280 days from LMP to EDD. `src/lib/preferences.ts` stores only the source date and method in IndexedDB. The estimate is recomputed when the app loads.

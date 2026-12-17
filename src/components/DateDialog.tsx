@@ -4,11 +4,13 @@ import { estimatePregnancy, type DateMethod, type PregnancyPreference } from '..
 
 type Props = {
   preference: PregnancyPreference | null
+  localDate?: PregnancyPreference | null
+  synced?: boolean
   onClose: () => void
   onSave: (value: PregnancyPreference | null) => Promise<void>
 }
 
-export function DateDialog({ preference, onClose, onSave }: Props) {
+export function DateDialog({ preference, localDate, synced = false, onClose, onSave }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [method, setMethod] = useState<DateMethod>(preference?.method ?? 'edd')
   const [date, setDate] = useState(preference?.date ?? '')
@@ -26,7 +28,9 @@ export function DateDialog({ preference, onClose, onSave }: Props) {
       await onSave(value)
       onClose()
     } catch {
-      setError('This browser could not save your date. You can still explore every week.')
+      setError(synced
+        ? 'Your account date could not be saved. Reopen the app to check your sign-in and try again.'
+        : 'This browser could not save your date. You can still explore every week.')
       setSaving(false)
     }
   }
@@ -80,13 +84,17 @@ export function DateDialog({ preference, onClose, onSave }: Props) {
             }} required aria-invalid={!!error} aria-describedby={error ? 'date-error' : undefined} />
           </fieldset>
           {error && <p id="date-error" role="alert" className="form-error">{error}</p>}
+          {synced && !preference && localDate && <button type="button" className="text-button" disabled={saving}
+            onClick={() => { setMethod(localDate.method); setDate(localDate.date); setError('') }}>Use the date saved on this device</button>}
           <button type="submit" className="primary-button" disabled={saving}>
-            {saving ? 'Saving…' : 'Save my date'}
+            {saving ? 'Saving…' : synced ? 'Save to my account' : 'Save my date'}
           </button>
         </form>
         {preference && <button type="button" className="text-button" disabled={saving}
           onClick={() => void save(null)}>Remove saved date</button>}
-        <small><LockKeyhole size={14} /> Your date stays in this browser.</small>
+        <small><LockKeyhole size={14} /> {synced
+          ? 'Saving uploads this date to your account so it can be used on your other devices.'
+          : 'Your date stays in this browser.'}</small>
       </div>
     </dialog>
   )
