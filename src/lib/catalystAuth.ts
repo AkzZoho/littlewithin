@@ -4,6 +4,7 @@ interface CatalystSdk {
   auth: {
     isUserAuthenticated(): Promise<{ content: { user_id: string } }>
     signOut(redirectUrl: string): void | Promise<unknown>
+    signIn(elementId: string, config: Record<string, unknown>): void
   }
   table: { tableId(name: string): CatalystTable }
 }
@@ -13,8 +14,11 @@ declare global {
 }
 
 export const hasCatalystAccount = window.location.origin === 'https://littlewithin-dmwrkovt.onslate.com'
-export const signInUrl = '/__catalyst/auth/login'
 let sdkReady: Promise<CatalystSdk> | undefined
+const getSdk = () => (sdkReady ??= loadSdk().catch((error: unknown) => {
+  sdkReady = undefined
+  throw error
+}))
 
 function loadScript(src: string): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -39,7 +43,7 @@ async function loadSdk() {
 
 export async function readCatalystAccount() {
   if (!hasCatalystAccount) return null
-  const sdk = await (sdkReady ??= loadSdk())
+  const sdk = await getSdk()
   async function currentUserId() {
     const result = await sdk.auth.isUserAuthenticated()
     if (typeof result.content.user_id !== 'string') throw new Error('Catalyst did not identify the signed-in account.')
@@ -65,3 +69,13 @@ export async function readCatalystAccount() {
 }
 
 export type CatalystAccount = NonNullable<Awaited<ReturnType<typeof readCatalystAccount>>>
+
+/** Renders Catalyst's embedded sign-in form, styled by public/auth/signin.css, into an element. */
+export async function mountSignIn(elementId: string) {
+  const sdk = await getSdk()
+  sdk.auth.signIn(elementId, {
+    css_url: '/auth/signin.css',
+    service_url: '/',
+    is_customize_forgot_password: false,
+  })
+}

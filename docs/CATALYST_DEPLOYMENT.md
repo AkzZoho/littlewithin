@@ -23,11 +23,11 @@ The application currently uses the root path and hash links. If future client-si
 
 ## Account sync on the Slate preview
 
-Enable Hosted Authentication in Development. Keep public signup disabled for this preview. Invite test users under the App User role.
+Enable Embedded Authentication in Development. The app renders its own sign-in page and mounts Catalyst’s sign-in iframe with `css_url: /auth/signin.css`, so the form matches the LittleWithin theme. Every signed-out visitor sees that page; the app is not usable without an account on the preview. Keep public signup disabled. Invite test users under the App User role.
 
 Create the `PregnancyPreferences` table with required VARCHAR columns `DateMethod` (8 characters) and `SourceDate` (10 characters). Set both built-in roles to User scope. Give App User only Select, Insert, Update and Delete permissions on this table, and leave the App Administrator role without table permissions. Apply the scopes before granting the permissions.
 
-Check with two invited test accounts and fictional dates. Confirm a signed-out browser cannot read data. Sign in as the first user, save a date, and sign in again on a second browser to verify it loads. Sign in as the second user and confirm that only their own data is visible. Remove the first user's date and confirm a new session displays no saved date. Verify a guest date stays on the device unless the user explicitly saves it to their account.
+Check with two invited test accounts and fictional dates. Confirm a signed-out browser cannot read data. Sign in as the first user, save a date, and sign in again on a second browser to verify it loads. Sign in as the second user and confirm that only their own data is visible. Remove the first user's date and confirm a new session displays no saved date. Confirm a signed-out visitor only sees the sign-in page, and that signing out returns to it.
 
 ## Optional Stratus asset storage
 

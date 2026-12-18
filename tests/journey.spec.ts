@@ -57,6 +57,20 @@ test('renders and rotates the original GLB and works offline after caching it', 
   expect(errors).toEqual([])
 })
 
+test('renders a stage illustration for weeks other than week 20', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('/')
+  for (const week of [4, 7, 12, 36]) {
+    await page.locator(`[data-week="${week}"]`).click()
+    await expect(page.getByText(`Week ${week} · illustrative model`)).toBeVisible()
+    await expect(page.locator('#viewer canvas')).toBeVisible()
+  }
+  await page.locator('[data-week="2"]').click()
+  await expect(page.getByText('The earliest weeks')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
 test('fits a mobile viewport and keeps informational browsing available without WebGL', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.addInitScript(() => {

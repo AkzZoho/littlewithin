@@ -230,3 +230,51 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Sign-in (Catalyst preview) */
+.app-splash { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 14px; color: var(--muted); font-size: 14px; font-weight: 650; background: var(--paper); }
+.app-splash .brand-mark { width: 46px; height: 46px; border-radius: 15px; animation: splash-pulse 1.6s ease-in-out infinite; }
+@keyframes splash-pulse { 50% { transform: scale(1.08); background: #e4d3e9; } }
+.signin-page { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(380px, 0.95fr); background: var(--paper); }
+.signin-story { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; margin: 16px 0 16px 16px; padding: 38px 44px 44px; border-radius: 28px; color: #fcf4fb; background: radial-gradient(ellipse at 62% 58%, #69414b 0%, #482c42 30%, #24182f 64%, #15121f 100%); box-shadow: 0 20px 40px -26px #2c163a99; }
+.signin-story .viewer-atmosphere i { left: 62%; top: 58%; width: min(62%, 420px); }
+.signin-story .viewer-atmosphere i:nth-child(2) { width: min(74%, 500px); }
+.signin-story .viewer-atmosphere i:nth-child(3) { width: min(88%, 590px); }
+.signin-brand { display: inline-flex; align-items: center; gap: 10px; font: 600 24px/1 var(--font-serif); letter-spacing: -0.8px; }
+.signin-story .signin-brand .brand-mark { background: #ffffff1a; color: #f2c7e5; }
+.signin-story .brand-accent { color: #e6b3d9; }
+.signin-story-copy { position: relative; z-index: 1; max-width: 470px; }
+.signin-story-copy .eyebrow { width: fit-content; padding: 8px 11px; border-radius: 30px; color: #f2c7e5; background: #ffffff14; }
+.signin-headline { margin: 22px 0 16px; font: 500 clamp(44px, 4.6vw, 72px)/1 var(--font-serif); letter-spacing: -0.06em; }
+.signin-headline em { color: #f0bfdc; font-weight: 450; }
+.signin-story-copy > p:last-child { margin: 0; max-width: 340px; color: #f0d9ec; font-size: 16px; line-height: 1.6; }
+.signin-orb { position: absolute; z-index: -1; left: 62%; top: 58%; width: 150px; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.signin-orb span { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #f3c3b2 0%, #c78874 42%, #8c4e49 100%); box-shadow: 0 0 60px 10px #e8919a40; animation: orb-float 6s ease-in-out infinite; }
+.signin-orb span:nth-child(2) { inset: -38px; background: none; border: 1px solid #f9c6d03d; box-shadow: none; animation-delay: -2s; }
+.signin-orb span:nth-child(3) { inset: -80px; background: radial-gradient(circle, #e8919a1f, transparent 70%); box-shadow: none; animation-delay: -4s; }
+@keyframes orb-float { 50% { transform: translateY(-10px) scale(1.03); } }
+.signin-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 40px clamp(20px, 5vw, 72px); }
+.signin-brand-compact { display: none; }
+.signin-card { width: min(100%, 420px); padding: 30px 30px 22px; border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: 0 24px 50px -34px #4a245a59; }
+.signin-card h1 { margin: 6px 0 6px; font-size: 36px; line-height: 1.1; letter-spacing: -0.05em; }
+.signin-card > p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+.signin-frame { min-height: 300px; }
+.signin-frame iframe { width: 100% !important; min-height: 300px; border: 0; background: transparent; }
+.signin-status { display: grid; justify-items: center; gap: 12px; margin: -230px 0 150px; color: var(--muted); font-size: 14px; text-align: center; }
+.signin-status p { margin: 0; }
+.signin-note { display: flex; align-items: flex-start; gap: 8px; max-width: 420px; margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.signin-note svg { flex: none; margin-top: 2px; }
+@media (max-width: 900px) {
+  .signin-page { grid-template-columns: 1fr; }
+  .signin-story { display: none; }
+  .signin-panel { justify-content: flex-start; padding-top: 48px; }
+  .signin-brand-compact { display: inline-flex; }
+  .signin-brand-compact .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; color: var(--accent-dark); background: #eee4f1; border-radius: 12px; }
+}
+@media (max-width: 480px) {
+  .signin-card { padding: 24px 20px 16px; border-radius: 20px; }
+  .signin-card h1 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-splash .brand-mark, .signin-orb span { animation: none; }
+}

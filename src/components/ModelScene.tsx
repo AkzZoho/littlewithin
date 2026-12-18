@@ -2,6 +2,8 @@ import { OrbitControls, useAnimations, useGLTF, useProgress } from '@react-three
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Suspense, useEffect, useRef, useState, type ComponentRef } from 'react'
 import type { Group } from 'three'
+import type { StageForm } from '../data/stages'
+import { ProceduralFigure } from './ProceduralFigure'
 
 export type CameraAction = 'reset' | 'in' | 'out' | 'left' | 'right' | 'up' | 'down'
 type Command = { action: CameraAction; id: number }
@@ -89,8 +91,13 @@ function CameraControls({ command }: { command: Command | null }) {
     target={[0, 0.08, 0]} minDistance={2.1} maxDistance={7.2} />
 }
 
-export default function ModelScene({ url, command, motion }: { url: string; command: Command | null; motion: boolean }) {
-  const [ready, setReady] = useState(false)
+export default function ModelScene({ url, stage, command, motion }: {
+  url?: string
+  stage?: StageForm
+  command: Command | null
+  motion: boolean
+}) {
+  const [ready, setReady] = useState(!url)
   const [primeModelCache] = useState(() => import.meta.env.PROD && !navigator.serviceWorker?.controller)
   const { progress } = useProgress()
 
@@ -105,7 +112,9 @@ export default function ModelScene({ url, command, motion }: { url: string; comm
         <directionalLight position={[3, 1, -3]} color="#ff91b4" intensity={2.7} />
         <directionalLight position={[2, -2, 3]} color="#b5a0ee" intensity={0.75} />
         <Suspense fallback={null}>
-          <Model url={url} motion={motion} primeModelCache={primeModelCache} onReady={setReady} />
+          {url
+            ? <Model url={url} motion={motion} primeModelCache={primeModelCache} onReady={setReady} />
+            : stage && <ProceduralFigure stage={stage} motion={motion} />}
           {motion && <ContinuousRendering />}
         </Suspense>
         <CameraControls command={command} />

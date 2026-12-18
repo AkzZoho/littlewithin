@@ -3,8 +3,9 @@
 | Asset | Origin | Review |
 | --- | --- | --- |
 | `public/models/week-20.glb` | Original LittleWithin procedural sculpture generated using Blender 4.3 and `scripts/generate-illustration.py` | Illustrative placeholder. No anatomical validation or clinical approval. |
+| Weeks 3–19 and 21–40 | Original LittleWithin procedural figures built at runtime by `src/components/ProceduralFigure.tsx` from the per-week parameters in `src/data/stages.ts` | Illustrative placeholders. Stylized proportions only; no anatomical validation or clinical approval. |
 | `public/icons/*.png` | Original LittleWithin sprout generated using Pillow and `scripts/generate-icons.py` | Includes general-purpose and maskable icons. |
-| DM Sans and Fraunces | Fontsource packages `@fontsource-variable/dm-sans` and `@fontsource-variable/fraunces` | SIL Open Font License 1.1. WOFF2 files are self-hosted. |
+| DM Sans and Fraunces | Fontsource packages `@fontsource-variable/dm-sans` and `@fontsource-variable/fraunces` | SIL Open Font License 1.1. WOFF2 files are self-hosted. `public/fonts/dm-sans.woff2` is a copy used by the sign-in iframe stylesheet. |
 
 The sculpture was assembled from original parametric forms. It uses no meshes, textures, or other material from a reference game, generic adult model, or newborn model.
 

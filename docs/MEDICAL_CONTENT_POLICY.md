@@ -4,7 +4,7 @@ LittleWithin provides general pregnancy education. It cannot date a pregnancy cl
 
 ## Dating and measurements
 
-Gestational age is counted from the first day of the last menstrual period. An estimated due date derived from LMP uses 280 days. When a user supplies an EDD, subtract 280 calendar days to estimate the start of gestation. Ovulation and delivery dates vary. The app presents age in completed weeks and days and allows week-by-week browsing across weeks 1–40. Weeks 1 and 2 describe dating and ovulation rather than showing a fetal illustration.
+Gestational age is counted from the first day of the last menstrual period. An estimated due date derived from LMP uses 280 days. When a user supplies an EDD, subtract 280 calendar days to estimate the start of gestation. Ovulation and delivery dates vary. The app presents age in completed weeks and days and allows week-by-week browsing across weeks 1–40. Weeks 1 and 2 describe dating and ovulation rather than showing a fetal illustration. The stylized figures for weeks 3–40 convey broad changes in proportion only and must stay labeled as illustrative.
 
 Measurements are approximate reference figures. Early lengths use crown to rump, and later lengths use head to heel. These conventions cannot be compared directly as a single growth curve. Weeks without a sourced figure omit the number. Figures cannot be used as personalized measurements.
 

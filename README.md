@@ -2,7 +2,7 @@
 
 **A little life. A beautiful journey.**
 
-LittleWithin is a free, private pregnancy companion for desktop, tablet, and mobile browsers. Explore all 40 gestational weeks, experience the original interactive week 20 illustration, or add an estimated due date or last menstrual period. Guest dates stay in the current browser. On the Catalyst preview, invited users can sign in and explicitly save a date to their account for use across devices.
+LittleWithin is a free, private pregnancy companion for desktop, tablet, and mobile browsers. Explore all 40 gestational weeks with an interactive, illustrative 3D figure for weeks 3–40, and add an estimated due date or last menstrual period. The Catalyst preview is invite-only: visitors sign in first, and can explicitly save a date to their account for use across devices. Local development runs without an account; append `?signin` to the dev URL to preview the sign-in layout.
 
 ## Develop locally
 
@@ -29,7 +29,7 @@ For an existing compatible Chromium, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its
 
 Drag to rotate, scroll or pinch to zoom, and right-drag or two-finger drag to pan. With the canvas viewport focused, use the arrow keys to rotate, plus and minus to zoom, and 0 to reset. The on-screen controls offer zoom, reset, fullscreen, idle motion, and womb lighting.
 
-The proof of concept has one original procedural GLB. It is an educational illustration and has no clinical validation. Every week has developmental reading, and weeks without a model say so. A browser without WebGL can still use the timeline, dates, and educational content.
+Week 20 uses an original procedural GLB. Weeks 3–19 and 21–40 use stylized figures generated in the browser from per-week parameters: early cells, a curled embryo, then a fetus whose proportions change week by week. All are educational illustrations without clinical validation. Weeks 1 and 2 explain why there is nothing to show yet. A browser without WebGL can still use the timeline, dates, and educational content.
 
 ## Install and use offline
 

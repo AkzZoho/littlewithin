@@ -1,6 +1,7 @@
 import { Box, CircleHelp, Earth, Maximize, Minus, Plus, RotateCcw, ScanLine, Sparkles } from 'lucide-react'
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { CameraAction } from './ModelScene'
+import { stageFor } from '../data/stages'
 
 const ModelScene = lazy(() => import('./ModelScene'))
 const modelCatalog: Partial<Record<number, string>> = {
@@ -37,7 +38,9 @@ export function Viewer({ week, onSample }: { week: number; onSample: () => void 
   const [expanded, setExpanded] = useState(false)
   const [command, setCommand] = useState<{ action: CameraAction; id: number } | null>(null)
   const asset = modelCatalog[week]
-  const available = webGL && !!asset
+  const stage = asset ? undefined : stageFor(week) ?? undefined
+  const scene = asset ?? (stage && `stage-${week}`)
+  const available = webGL && !!scene
 
   useEffect(() => {
     if (!expanded) return
@@ -84,9 +87,9 @@ export function Viewer({ week, onSample }: { week: number; onSample: () => void 
         }
       }} aria-label={available ? '3D viewport. Use arrow keys to rotate, plus or minus to zoom, and zero to reset.' : undefined}>
         {available ? (
-          <ModelBoundary key={asset} fallback={<Fallback><strong>Illustration unavailable</strong><p>The model could not load. Weekly milestones are still available below.</p></Fallback>}>
+          <ModelBoundary key={scene} fallback={<Fallback><strong>Illustration unavailable</strong><p>The model could not load. Weekly milestones are still available below.</p></Fallback>}>
             <Suspense fallback={<Fallback><p role="status">Starting the 3D viewer…</p></Fallback>}>
-              <ModelScene key={asset} url={asset} command={command} motion={motion} />
+              <ModelScene key={scene} url={asset} stage={stage} command={command} motion={motion} />
             </Suspense>
           </ModelBoundary>
         ) : <Fallback>
@@ -105,7 +108,7 @@ export function Viewer({ week, onSample }: { week: number; onSample: () => void 
         <button type="button" className="viewer-button" aria-label="Toggle fullscreen" onClick={() => void fullscreen()}><Maximize size={17} /></button>
       </div>
       <div className="viewer-bottom">
-        <div className="viewer-caption"><ScanLine size={16} /><span>{asset ? 'Week 20 · illustrative model' : `Week ${week}`}</span></div>
+        <div className="viewer-caption"><ScanLine size={16} /><span>{scene ? `Week ${week} · illustrative model` : `Week ${week}`}</span></div>
         <div className="viewer-toggles">
           <button type="button" className="viewer-button" aria-label="Toggle idle motion" aria-pressed={motion}
             disabled={!available} onClick={() => setMotion(!motion)}><Sparkles size={16} /></button>

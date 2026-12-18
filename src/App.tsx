@@ -4,10 +4,11 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { DateDialog } from './components/DateDialog'
+import { SignInPage } from './components/SignInPage'
 import { Viewer } from './components/Viewer'
 import { developmentReferences, weeks } from './data/weeks'
 import { estimatePregnancy, formatDate, trimesterFor, type PregnancyPreference } from './lib/pregnancy'
-import { hasCatalystAccount, readCatalystAccount, signInUrl, type CatalystAccount } from './lib/catalystAuth'
+import { hasCatalystAccount, readCatalystAccount, type CatalystAccount } from './lib/catalystAuth'
 import { readPreference, savePreference } from './lib/preferences'
 
 type InstallPrompt = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }
@@ -39,12 +40,11 @@ export default function App() {
   useEffect(() => {
     let active = true
     async function restorePreference() {
-      const signedIn = await readCatalystAccount().catch(() => {
-        if (active) setAccountMessage('Sign-in is unavailable. Dates saved now stay in this browser.')
-        return null
-      })
+      const signedIn = await readCatalystAccount().catch(() => null)
       if (!active) return
       setAccount(signedIn)
+      // On the Catalyst preview, signed-out visitors see the sign-in page instead.
+      if (hasCatalystAccount && !signedIn) { setAccountLoading(false); return }
       try {
         const local = await readPreference().catch(() => undefined)
         const saved = signedIn ? await signedIn.read() : local
@@ -137,6 +137,12 @@ export default function App() {
     }
   }
 
+  if (hasCatalystAccount && accountLoading) {
+    return <div className="app-splash" role="status"><span className="brand-mark"><Sprout size={22} strokeWidth={1.65} /></span>Opening LittleWithin…</div>
+  }
+  // In development, /?signin previews the sign-in layout (the Catalyst form only loads on the preview).
+  if ((hasCatalystAccount && !account) || (import.meta.env.DEV && location.search === '?signin')) return <SignInPage />
+
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
@@ -148,10 +154,8 @@ export default function App() {
               onClick={() => setActiveNav('journey')}>My journey</a>
             <a href="#timeline" aria-current={activeNav === 'timeline' ? 'location' : undefined}
               onClick={() => setActiveNav('timeline')}>Week by week</a>
-            {hasCatalystAccount && (account
-              ? <button className="account-action" type="button" disabled={signingOut}
-                onClick={() => void signOut()}>Sign out</button>
-              : <a href={signInUrl}>Sign in</a>)}
+            {account && <button className="account-action" type="button" disabled={signingOut}
+              onClick={() => void signOut()}>Sign out</button>}
           </nav>
           <button type="button" className="header-button" disabled={accountLoading || signingOut} onClick={() => setDateOpen(true)}>
             <CalendarDays size={16} /><span>{preference ? 'Edit my dates' : 'Set my dates'}</span>
