@@ -258,9 +258,9 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; }
 .signin-card { width: min(100%, 420px); padding: 30px 30px 22px; border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: 0 24px 50px -34px #4a245a59; }
 .signin-card h1 { margin: 6px 0 6px; font-size: 36px; line-height: 1.1; letter-spacing: -0.05em; }
 .signin-card > p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
-.signin-frame { min-height: 300px; }
-.signin-frame iframe { width: 100% !important; min-height: 300px; border: 0; background: transparent; }
-.signin-status { display: grid; justify-items: center; gap: 12px; margin: -230px 0 150px; color: var(--muted); font-size: 14px; text-align: center; }
+.signin-frame { min-height: 270px; }
+.signin-frame iframe { width: 100% !important; min-height: 270px; border: 0; background: transparent; }
+.signin-status { display: grid; justify-items: center; gap: 12px; margin: -200px 0 120px; color: var(--muted); font-size: 14px; text-align: center; }
 .signin-status p { margin: 0; }
 .signin-note { display: flex; align-items: flex-start; gap: 8px; max-width: 420px; margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
 .signin-note svg { flex: none; margin-top: 2px; }

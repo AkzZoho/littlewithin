@@ -1770,3 +1770,10 @@ a, .bluetext, .bluetext_action, .bluetext_action a, #forgotpassword a, #signinwi
 #forgotpassword + .line::after { background: #fff !important; color: #9c8fa0 !important; }
 .checkbox { border-color: #d9cadc !important; border-radius: 5px !important; }
 .checkbox_check:checked ~ .checkbox { background: #623970 !important; border-color: #623970 !important; }
+/* Fill the app's card: the card already provides the padding. */
+.signin_container { max-width: none !important; width: 100% !important; margin: 0 !important; box-shadow: none !important; border: 0 !important; background: transparent !important; }
+.signin_box, #signin_flow { padding: 0 2px !important; width: 100% !important; max-width: none !important; flex: 1 1 auto; box-sizing: border-box; }
+#login, #signin_div, .fieldcontainer { width: 100% !important; }
+.textbox_div { margin-bottom: 14px !important; }
+/* Catalyst's default hides the button until a script reveals it; keep it visible. */
+#nextbtn { opacity: 1 !important; margin: 6px 0 18px !important; }
