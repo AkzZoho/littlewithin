@@ -13,7 +13,12 @@ function fixture(pages: Awaited<ReturnType<CatalystTable['getPagedRows']>>[]) {
       actions.push(['list', options])
       return pages.shift() ?? { status: 200, content: [] }
     },
-    async addRow(row) { actions.push(['insert', row]); return { status: 200 } },
+    async addRow(rows) {
+      // The live Data Store rejects anything but a list of rows.
+      if (!Array.isArray(rows)) return { status: 400 }
+      actions.push(['insert', rows])
+      return { status: 200 }
+    },
     async updateRow(rows) { actions.push(['update', rows]); return { status: 200 } },
     rowId(rowId) { return { async delete() { actions.push(['delete', rowId]); return { status: 200 } } } },
   }
@@ -34,7 +39,7 @@ test('reads the latest valid date belonging to the signed-in account', async () 
 test('never updates a row owned by another account', async () => {
   const { store, actions } = fixture([{ status: 200, content: [another] }])
   await store.save({ method: 'edd', date: '2027-06-01' })
-  assert.deepEqual(actions.at(-1), ['insert', { DateMethod: 'edd', SourceDate: '2027-06-01' }])
+  assert.deepEqual(actions.at(-1), ['insert', [{ DateMethod: 'edd', SourceDate: '2027-06-01' }]])
 })
 
 test('updates the current account row with the ID intact', async () => {

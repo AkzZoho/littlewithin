@@ -18,7 +18,8 @@ export interface CatalystTable {
     more_records?: boolean
     next_token?: string
   }>
-  addRow(row: DateFields): Promise<CatalystResponse>
+  /** Catalyst expects a list of rows; a single object is rejected as unreadable input (400). */
+  addRow(rows: DateFields[]): Promise<CatalystResponse>
   updateRow(rows: (DateFields & { ROWID: string })[]): Promise<CatalystResponse>
   rowId(id: string): { delete(): Promise<CatalystResponse> }
 }
@@ -66,7 +67,7 @@ export function createCloudPreferences(table: CatalystTable, userId: string) {
       const fields = { DateMethod: preference.method, SourceDate: preference.date }
       const result = rows.length
         ? await table.updateRow(rows.map(({ ROWID }) => ({ ROWID, ...fields })))
-        : await table.addRow(fields)
+        : await table.addRow([fields])
       requireSuccess(result)
     },
   }
