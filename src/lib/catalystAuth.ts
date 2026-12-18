@@ -74,7 +74,7 @@ export type CatalystAccount = NonNullable<Awaited<ReturnType<typeof readCatalyst
 export async function mountSignIn(elementId: string) {
   const sdk = await getSdk()
   sdk.auth.signIn(elementId, {
-    css_url: '/auth/signin.css',
+    css_url: `/auth/signin.css?v=${__SIGNIN_CSS_VERSION__}`,
     service_url: '/',
     is_customize_forgot_password: false,
   })
