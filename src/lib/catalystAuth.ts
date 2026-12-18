@@ -5,6 +5,7 @@ interface CatalystSdk {
     isUserAuthenticated(): Promise<{ content: { user_id: string } }>
     signOut(redirectUrl: string): void | Promise<unknown>
     signIn(elementId: string, config: Record<string, unknown>): void
+    signUp(details: Record<string, string>): Promise<unknown>
   }
   table: { tableId(name: string): CatalystTable }
 }
@@ -77,5 +78,19 @@ export async function mountSignIn(elementId: string) {
     css_url: `/auth/signin.css?v=${__SIGNIN_CSS_VERSION__}`,
     service_url: '/',
     is_customize_forgot_password: false,
+  })
+}
+
+export type SignUpDetails = { firstName: string; lastName: string; email: string }
+
+/** Registers a new App User. Catalyst emails them a link to confirm the account and set a password. */
+export async function signUp({ firstName, lastName, email }: SignUpDetails) {
+  const sdk = await getSdk()
+  await sdk.auth.signUp({
+    first_name: firstName.trim(),
+    last_name: lastName.trim(),
+    email_id: email.trim(),
+    platform_type: 'web',
+    redirect_url: window.location.origin + '/',
   })
 }
