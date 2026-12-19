@@ -27,37 +27,36 @@ test('persists pregnancy dates, restores them after reload, and removes them', a
   await expect(page.getByText('20 weeks, 3 days')).toHaveCount(0)
 })
 
-test('renders and rotates the original GLB and works offline after caching it', async ({ page, context }) => {
+test('renders and rotates the week 20 figure and works offline', async ({ page, context }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true)
   const canvas = page.locator('#viewer canvas')
-  await expect(canvas).toBeVisible()
-  await expect(page.getByText('Loading model…', { exact: false })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Toggle idle motion' })).toHaveAttribute('aria-pressed', 'false')
-  const before = await canvas.screenshot()
   const viewport = page.locator('.viewer-stage')
-  await viewport.focus()
-  await viewport.press('ArrowRight')
-  await viewport.press('ArrowRight')
-  await expect.poll(async () => (await canvas.screenshot()).equals(before)).toBe(false)
-  await page.getByRole('button', { name: 'Reset camera' }).click()
-  await expect.poll(() => page.evaluate(async () => {
-    const cache = await caches.open('littlewithin-models-v1')
-    return Boolean(await cache.match('/models/week-20.glb'))
-  })).toBe(true)
-  await context.setOffline(true)
-  const offlineAsset = page.waitForResponse((response) => response.url().endsWith('/models/week-20.glb') && response.ok())
-  await page.reload()
-  expect((await offlineAsset).fromServiceWorker()).toBe(true)
-  await expect(page.getByRole('heading', { name: 'Week 20', exact: true })).toBeVisible()
+  await expect(page.getByText('Week 20 · illustrative model')).toBeVisible()
   await expect(canvas).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Toggle idle motion' })).toHaveAttribute('aria-pressed', 'false')
+  // Rotating changes the picture only once the figure has been sculpted and drawn.
+  async function expectRotatableFigure() {
+    await expect.poll(async () => {
+      const before = await canvas.screenshot()
+      await viewport.focus()
+      await viewport.press('ArrowRight')
+      return (await canvas.screenshot()).equals(before)
+    }, { timeout: 15_000 }).toBe(false)
+    await page.getByRole('button', { name: 'Reset camera' }).click()
+  }
+  await expectRotatableFigure()
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Week 20', exact: true })).toBeVisible()
+  await expectRotatableFigure()
   expect(errors).toEqual([])
 })
 
-test('renders a stage illustration for weeks other than week 20', async ({ page }) => {
+test('renders a stage illustration for each stage', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/')

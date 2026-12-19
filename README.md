@@ -29,11 +29,11 @@ For an existing compatible Chromium, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its
 
 Drag to rotate, scroll or pinch to zoom, and right-drag or two-finger drag to pan. With the canvas viewport focused, use the arrow keys to rotate, plus and minus to zoom, and 0 to reset. The on-screen controls offer zoom, reset, fullscreen, idle motion, and womb lighting.
 
-Week 20 uses an original procedural GLB. Weeks 3–19 and 21–40 use stylized figures generated in the browser from per-week parameters: early cells, a curled embryo, then a fetus whose proportions change week by week. All are educational illustrations without clinical validation. Weeks 1 and 2 explain why there is nothing to show yet. A browser without WebGL can still use the timeline, dates, and educational content.
+Weeks 3–40 use sculpted figures generated in the browser from per-week parameters: early cells, a curled embryo, then a fetus whose proportions change week by week. All are educational illustrations without clinical validation. Weeks 1 and 2 explain why there is nothing to show yet. A browser without WebGL can still use the timeline, dates, and educational content.
 
 ## Install and use offline
 
-On a supported browser, choose **Install LittleWithin** or use the browser’s installation menu. On iOS or iPadOS, use Safari’s **Share → Add to Home Screen**. After an initial online visit, a production build caches its shell and recently loaded same-origin GLB files within a bounded cache. A model that has yet to be cached requires a connection.
+On a supported browser, choose **Install LittleWithin** or use the browser’s installation menu. On iOS or iPadOS, use Safari’s **Share → Add to Home Screen**. After an initial online visit, a production build caches its shell, which includes the code that sculpts every week's figure, so the viewer works offline.
 
 ## Project notes
 
