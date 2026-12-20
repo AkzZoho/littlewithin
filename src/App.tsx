@@ -2,14 +2,16 @@ import {
   ArrowDown, ArrowDownToLine, ArrowLeft, ArrowRight, CalendarDays, ChevronLeft, ChevronRight,
   CircleHelp, Feather, Heart, Leaf, LockKeyhole, Ruler, Scale, Sparkles, Sprout,
 } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { DateDialog } from './components/DateDialog'
+import { Guides } from './components/Guides'
+import { Planner, type PlanStore } from './components/Planner'
 import { SignInPage } from './components/SignInPage'
 import { Viewer } from './components/Viewer'
 import { developmentReferences, weeks } from './data/weeks'
 import { estimatePregnancy, formatDate, trimesterFor, type PregnancyPreference } from './lib/pregnancy'
 import { hasCatalystAccount, readCatalystAccount, type CatalystAccount } from './lib/catalystAuth'
-import { readPreference, savePreference } from './lib/preferences'
+import { readLocalPlans, readPreference, saveLocalPlan, savePreference } from './lib/preferences'
 
 type InstallPrompt = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }
 const trimesterNames = ['First', 'Second', 'Third']
@@ -36,6 +38,10 @@ export default function App() {
   const current = weeks[week - 1]
   const estimate = preference && estimatePregnancy(preference)
   const progress = Math.round(week / 40 * 100)
+  // Signed-in users keep their plan in their Catalyst account; otherwise it stays on this device.
+  const planStore = useMemo<PlanStore>(() => account
+    ? { synced: true, read: account.readPlans, save: account.savePlan }
+    : { synced: false, read: readLocalPlans, save: saveLocalPlan }, [account])
 
   useEffect(() => {
     let active = true
@@ -154,6 +160,10 @@ export default function App() {
               onClick={() => setActiveNav('journey')}>My journey</a>
             <a href="#timeline" aria-current={activeNav === 'timeline' ? 'location' : undefined}
               onClick={() => setActiveNav('timeline')}>Week by week</a>
+            <a href="#plan" aria-current={activeNav === 'plan' ? 'location' : undefined}
+              onClick={() => setActiveNav('plan')}>Plan</a>
+            <a href="#guides" aria-current={activeNav === 'guides' ? 'location' : undefined}
+              onClick={() => setActiveNav('guides')}>Guides</a>
             {account && <button className="account-action" type="button" disabled={signingOut}
               onClick={() => void signOut()}>Sign out</button>}
           </nav>
@@ -248,6 +258,9 @@ export default function App() {
             ) : <p>{week < 3 ? 'There is no fetal growth measurement at this stage.' : 'Reference figures are available for selected weeks.'}</p>}
           </article>
         </section>
+
+        <Planner store={planStore} dueDate={estimate?.dueDate ?? null} currentWeek={estimate?.weeks ?? null} />
+        <Guides week={week} />
 
         <aside className="medical-note" aria-label="Educational information">
           <CircleHelp size={19} />

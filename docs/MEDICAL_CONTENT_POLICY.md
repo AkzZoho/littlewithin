@@ -17,4 +17,8 @@ The initial data uses broad educational language and references the NHS week-by-
 - [ACOG definition of term pregnancy](https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2013/11/definition-of-term-pregnancy)
 - [ACOG methods for estimating the due date](https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date)
 
+## Planning and guides
+
+The checklist, appointment timeline, birth plan, hospital bag, guides and urgent symptoms paraphrase NHS pages listed in `src/data/sources.ts`, read on 21 December 2026. Each item links to its page. Schedules follow NHS care in England and are described as what is usually offered; the app says care elsewhere may differ and lets users enter their own dates. ACOG pages could not be retrieved from this environment, so no ACOG guidance is included yet. Several NHS pages were past their own review date when read. Clinical review of this wording is pending and is shown on the page. The urgent-symptoms card must always direct people to their midwife, maternity unit or emergency services and never suggest waiting.
+
 For every substantive change, record the source URL, revision or access date, original week convention, reviewer, and approval date. Verify numerical values and development windows independently. Omit a claim when adequate evidence is unavailable. Never present a placeholder model as anatomical evidence.

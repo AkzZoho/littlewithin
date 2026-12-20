@@ -1,4 +1,6 @@
+import { createCloudPlans, type CatalystPlanTable } from './catalystPlans'
 import { createCloudPreferences, type CatalystTable } from './catalystPreferences'
+import type { PlanKind, Plans } from './plans'
 
 interface CatalystSdk {
   auth: {
@@ -7,7 +9,7 @@ interface CatalystSdk {
     signIn(elementId: string, config: Record<string, unknown>): void
     signUp(details: Record<string, string>): Promise<unknown>
   }
-  table: { tableId(name: string): CatalystTable }
+  table: { tableId(name: 'PregnancyPreferences'): CatalystTable; tableId(name: 'PregnancyPlans'): CatalystPlanTable }
 }
 
 declare global {
@@ -59,11 +61,17 @@ export async function readCatalystAccount() {
     throw error
   }
   const preferences = createCloudPreferences(sdk.table.tableId('PregnancyPreferences'), userId)
+  const plans = createCloudPlans(sdk.table.tableId('PregnancyPlans'), userId)
   return {
     read: preferences.read,
     async save(preference: Parameters<typeof preferences.save>[0]) {
       if (await currentUserId() !== userId) throw new Error('The signed-in account changed.')
       await preferences.save(preference)
+    },
+    readPlans: plans.read,
+    async savePlan<K extends PlanKind>(kind: K, plan: Plans[K]) {
+      if (await currentUserId() !== userId) throw new Error('The signed-in account changed.')
+      await plans.save(kind, plan)
     },
     signOut: () => sdk.auth.signOut(window.location.origin + '/'),
   }
