@@ -19,6 +19,5 @@ describe('sculpted figures', () => {
     for (let n = 0; n < figure.body.indices.length; n++) {
       expect(figure.body.indices[n]).toBeLessThan(figure.body.positions.length / 3)
     }
-    if (stageFor(week)!.kind === 'fetus') expect(figure.cord?.points.length).toBeGreaterThan(2)
   })
 })

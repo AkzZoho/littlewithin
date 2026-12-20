@@ -5,12 +5,9 @@ import type { StageForm } from '../data/stages'
 import type { Cord, Figure } from '../lib/figure'
 import { loadFigure } from '../lib/figureClient'
 
-/** Skin: soft sheen at grazing angles, a faint wet gloss, and warm light in the shadows. */
-function SkinMaterial({ thinness, opacity = 1 }: { thinness: number; opacity?: number }) {
-  return <meshPhysicalMaterial vertexColors transparent={opacity < 1} opacity={opacity} depthWrite={opacity === 1} roughness={0.48 - 0.08 * thinness}
-    sheen={1} sheenRoughness={0.55} sheenColor={new Color('#ff6f5e')}
-    clearcoat={0.12 + 0.2 * thinness} clearcoatRoughness={0.4}
-    emissive={new Color('#6b1810')} emissiveIntensity={0.12 + 0.12 * thinness} />
+/** A plain matte skin, for the simple stylized look. */
+function SkinMaterial({ opacity = 1 }: { opacity?: number }) {
+  return <meshStandardMaterial vertexColors roughness={0.55} transparent={opacity < 1} opacity={opacity} depthWrite={opacity === 1} />
 }
 
 function useCordGeometry(cord: Cord | undefined) {
@@ -53,7 +50,7 @@ export function ProceduralFigure({ stage, motion }: { stage: StageForm; motion: 
 }
 
 function SculptedFigure({ figure, motion }: { figure: Figure; motion: boolean }) {
-  const facing = -0.11
+  const facing = figure.facing ?? -0.11
   const outer = useRef<Group>(null)
   const inner = useRef<Group>(null)
   const bodyMesh = useRef<Mesh>(null)
@@ -62,7 +59,9 @@ function SculptedFigure({ figure, motion }: { figure: Figure; motion: boolean })
     if (figure.body.indices.length === 0) return null
     const geometry = new BufferGeometry()
     geometry.setAttribute('position', new BufferAttribute(figure.body.positions, 3))
-    geometry.setAttribute('color', new BufferAttribute(figure.body.colors, 3))
+    // Figure colors are written as sRGB, like CSS colors; the renderer blends in linear light.
+    const colors = figure.body.colors.map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    geometry.setAttribute('color', new BufferAttribute(colors, 3))
     geometry.setIndex(new BufferAttribute(figure.body.indices, 1))
     geometry.computeVertexNormals()
     return geometry
@@ -95,7 +94,7 @@ function SculptedFigure({ figure, motion }: { figure: Figure; motion: boolean })
 
   return <group ref={outer} position={[0, 0.08, 0]} rotation={[0.02, facing, -0.04]}>
     <group ref={inner}>
-      {body && <mesh ref={bodyMesh} geometry={body}><SkinMaterial thinness={figure.thinness} opacity={figure.opacity} /></mesh>}
+      {body && <mesh ref={bodyMesh} geometry={body}><SkinMaterial opacity={figure.opacity} /></mesh>}
       {figure.cells.map(({ center, radius }, index) => <mesh key={index} position={center}>
         <sphereGeometry args={[radius, 40, 30]} />
         <meshPhysicalMaterial color="#e9a79e" roughness={0.35} sheen={1} sheenColor={new Color('#ffd6cc')}

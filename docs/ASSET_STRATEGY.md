@@ -2,11 +2,11 @@
 
 | Asset | Origin | Review |
 | --- | --- | --- |
-| Weeks 3–40 | Original LittleWithin sculpted figures built at runtime by `src/lib/figure.ts` (signed-distance shapes meshed in a Web Worker) from the per-week parameters in `src/data/stages.ts` | Illustrative placeholders. More lifelike surface and features, but proportions are approximate; no anatomical validation or clinical approval. |
+| Weeks 3–40 | Original LittleWithin figures built at runtime by `src/lib/figure.ts` (signed-distance shapes meshed in a Web Worker) from the per-week parameters in `src/data/stages.ts` | Illustrative placeholders. From week 9 the baby is deliberately simple and stylized (round head, egg-shaped body, rounded limbs); proportions are approximate; no anatomical validation or clinical approval. |
 | `public/icons/*.png` | Original LittleWithin sprout generated using Pillow and `scripts/generate-icons.py` | Includes general-purpose and maskable icons. |
 | DM Sans and Fraunces | Fontsource packages `@fontsource-variable/dm-sans` and `@fontsource-variable/fraunces` | SIL Open Font License 1.1. WOFF2 files are self-hosted. `public/fonts/dm-sans.woff2` is a copy used by the sign-in iframe stylesheet. |
 
-The sculpted figures are assembled in code from original parametric shapes. It uses no meshes, textures, or other material from a reference game, generic adult model, or newborn model.
+The figures are assembled in code from original parametric shapes. It uses no meshes, textures, or other material from a reference game, generic adult model, or newborn model.
 
 ## Introduce a new stage
 
