@@ -4,9 +4,8 @@ import type { CameraAction } from './ModelScene'
 import { stageFor } from '../data/stages'
 
 const ModelScene = lazy(() => import('./ModelScene'))
-const modelCatalog: Partial<Record<number, string>> = {
-  20: '/models/week-20.glb',
-}
+// Authored GLB models by week. Weeks without one use the sculpted stage figure.
+const modelCatalog: Partial<Record<number, string>> = {}
 
 class ModelBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
   state = { failed: false }

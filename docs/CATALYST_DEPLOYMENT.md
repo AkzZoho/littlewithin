@@ -16,7 +16,7 @@ Deployment requires explicit approval. The Slate preview uses Hosted Authenticat
 1. In the target Zoho Catalyst project, open Slate and create a static site from a Git repository.
 2. Connect GitHub and grant repository access. Select `AkzZoho/littlewithin` and choose an approved branch. Use `main` for production after changes are reviewed.
 3. Configure the install and build commands and the output directory above in the project settings. Select a compatible Node runtime if the console offers a version selector.
-4. Deploy after approval. Open the assigned HTTPS origin and verify the dashboard, `/manifest.webmanifest`, `/sw.js`, and `/models/week-20.glb`. Inspect the browser developer tools for service worker activation and installability.
+4. Deploy after approval. Open the assigned HTTPS origin and verify the dashboard, `/manifest.webmanifest`, and `/sw.js`, and that a week's 3D figure appears. Inspect the browser developer tools for service worker activation and installability.
 5. Keep `index.html` and `sw.js` revalidatable on each visit. Hashed files under `/assets/` and versioned model files can use longer cache lifetimes.
 
 The application currently uses the root path and hash links. If future client-side paths are added, configure the host to serve `/index.html` for app navigations. Preserve genuine missing-file responses for JavaScript, CSS, the manifest, worker, and model files. Host the PWA at the root of the Slate origin because its manifest and worker use root scope. Consult the [Catalyst Slate documentation](https://docs.catalyst.zoho.com/en/slate/help/) for current console labels.
