@@ -93,6 +93,16 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; }
 .viewer:not(.womb) .viewer-atmosphere { opacity: .18; }
 .viewer-stage { position: absolute; inset: 0; touch-action: none; }
 .viewer-stage:focus-visible { outline-offset: -5px; border-radius: inherit; }
+.viewer-stage { cursor: grab; touch-action: pan-y; }
+.viewer-stage:active { cursor: grabbing; }
+.viewer-figure { position: absolute; inset: 58px 64px 56px; transition: transform .25s ease; pointer-events: none; mix-blend-mode: multiply; }
+.viewer-figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .28s ease; user-select: none; }
+.viewer-figure img.is-active { opacity: 1; }
+.viewer-float { animation: viewer-float 5.5s ease-in-out infinite; }
+@keyframes viewer-float { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -7px; rotate: -1.2deg; } }
+.viewer-views { display: flex; gap: 4px; padding: 3px; border: 1px solid #dfb8dc35; border-radius: 10px; background: #23142d8c; }
+.viewer-views .viewer-button { height: 29px; min-width: 44px; border-color: transparent; background: transparent; }
+.viewer-views .viewer-button[aria-pressed="true"] { background: #654067; color: #fff; }
 .viewer-top, .viewer-bottom { position: absolute; inset-inline: 17px; display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; }
 .viewer-top { top: 15px; }
 .viewer-bottom { bottom: 15px; }
@@ -115,6 +125,25 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; }
 .viewer-help { position: absolute; top: 58px; right: 17px; width: min(260px, 73%); background: #2a1c33; border: 1px solid #b38ab877; border-radius: 10px; padding: 12px; z-index: 2; }
 .viewer-help strong { display: block; margin-bottom: 5px; font-size: 13px; }
 .model-loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; display: block; white-space: nowrap; color: #fff; padding: 8px 11px; background: #2a1c33; border-radius: 7px; font-size: 12px; }
+
+/* The week images sit on white paper. The viewer is light so a multiply blend
+   (on .viewer-figure) dissolves that paper with no visible edge. */
+#viewer { border-color: #ecdde4; color: #47304d; background: radial-gradient(ellipse at 50% 47%, #ffffff 0%, #fdf7f7 38%, #f5e8ec 72%, #ecdbe3 100%); box-shadow: 0 16px 34px -24px #6b3d6a59; }
+#viewer .viewer-atmosphere { opacity: 1; }
+#viewer .viewer-atmosphere::before { opacity: .5; filter: saturate(1.6) brightness(.86); }
+#viewer .viewer-atmosphere i { border-color: #c99bb43b; }
+#viewer .viewer-button { color: #5b3a65; border-color: #e6d3de; background: #ffffffbf; }
+#viewer .viewer-button:hover:not(:disabled) { background: #f3e5f1; }
+#viewer .viewer-button[aria-pressed="true"] { background: #eddcef; }
+#viewer .viewer-views { border-color: #e6d3de; background: #ffffffa6; }
+#viewer .viewer-views .viewer-button { border-color: transparent; background: transparent; }
+#viewer .viewer-views .viewer-button[aria-pressed="true"] { background: #6a4172; color: #fff; }
+#viewer .viewer-caption { color: #6a4f70; }
+#viewer .viewer-caption svg { color: #a0729f; }
+#viewer .viewer-empty > span { border-color: #e5cfe0; background: #f6e9f3; color: #8a5a8f; }
+#viewer .viewer-empty p, #viewer .viewer-help p { color: #5e4864; }
+#viewer .viewer-link { color: #5b3a65; }
+#viewer .viewer-help { background: #fffafc; border-color: #e3cfdc; box-shadow: 0 10px 24px -16px #6b3d6a66; }
 
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 13px; margin-bottom: 17px; }
 .section-heading h2 { margin: 6px 0 2px; font-size: clamp(31px, 4vw, 45px); letter-spacing: -.052em; line-height: 1.13; }
@@ -225,9 +254,13 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; }
   .page-width { width: calc(100% - 28px); }
   .viewer { height: 326px; }
   .viewer-toggles button span { display: none; }
+  .viewer-figure { inset: 52px 50px 50px 12px; }
+  .viewer-views .viewer-button { min-width: 36px; padding-inline: 6px; }
   .trimester { padding-inline: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .viewer-float { animation: none; }
+  .viewer-figure, .viewer-figure img { transition: none; }
   html { scroll-behavior: auto; }
 }
 

@@ -2,7 +2,7 @@
 
 **A little life. A beautiful journey.**
 
-LittleWithin is a free, private pregnancy companion for desktop, tablet, and mobile browsers. Explore all 40 gestational weeks with an interactive, illustrative 3D figure for weeks 3–40, and add an estimated due date or last menstrual period. On the Catalyst preview, visitors sign in or create a free account first, and can explicitly save a date to their account for use across devices. Local development runs without an account; append `?signin` to the dev URL to preview the sign-in layout.
+LittleWithin is a free, private pregnancy companion for desktop, tablet, and mobile browsers. Explore all 40 gestational weeks with an illustration of each week from 3 to 40, viewable from four angles, and add an estimated due date or last menstrual period. On the Catalyst preview, visitors sign in or create a free account first, and can explicitly save a date to their account for use across devices. Local development runs without an account; append `?signin` to the dev URL to preview the sign-in layout.
 
 ## Develop locally
 
@@ -27,13 +27,13 @@ For an existing compatible Chromium, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its
 
 ## Use the viewer
 
-Drag to rotate, scroll or pinch to zoom, and right-drag or two-finger drag to pan. With the canvas viewport focused, use the arrow keys to rotate, plus and minus to zoom, and 0 to reset. The on-screen controls offer zoom, reset, fullscreen, idle motion, and womb lighting.
+Each week from 3 to 40 has an illustration from four angles: front, three-quarter, side, and back. Choose an angle at the top of the viewer, or drag sideways to turn the figure. Use the plus and minus buttons to zoom, reset to return to the three-quarter view, and fullscreen to enlarge the viewer. With the illustration focused, use the left and right arrow keys to turn, plus and minus to zoom, and 0 to reset. The Motion button pauses or plays a gentle floating motion, which is off when the device asks for reduced motion.
 
-Week 20 uses an original procedural GLB. Weeks 3–19 and 21–40 use stylized figures generated in the browser from per-week parameters: early cells, a curled embryo, then a fetus whose proportions change week by week. All are educational illustrations without clinical validation. Weeks 1 and 2 explain why there is nothing to show yet. A browser without WebGL can still use the timeline, dates, and educational content.
+The illustrations come from licensed fetal development reference sheets (see [the asset strategy](docs/ASSET_STRATEGY.md)). They are educational illustrations without clinical validation. Weeks 1 and 2 explain why there is nothing to show yet.
 
 ## Install and use offline
 
-On a supported browser, choose **Install LittleWithin** or use the browser’s installation menu. On iOS or iPadOS, use Safari’s **Share → Add to Home Screen**. After an initial online visit, a production build caches its shell and recently loaded same-origin GLB files within a bounded cache. A model that has yet to be cached requires a connection.
+On a supported browser, choose **Install LittleWithin** or use the browser’s installation menu. On iOS or iPadOS, use Safari’s **Share → Add to Home Screen**. After an initial online visit, a production build caches its shell and the most recently viewed week illustrations, up to about a dozen weeks. A week that has yet to be viewed requires a connection.
 
 ## Project notes
 

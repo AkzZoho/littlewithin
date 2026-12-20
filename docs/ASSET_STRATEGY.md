@@ -2,19 +2,16 @@
 
 | Asset | Origin | Review |
 | --- | --- | --- |
-| `public/models/week-20.glb` | Original LittleWithin procedural sculpture generated using Blender 4.3 and `scripts/generate-illustration.py` | Illustrative placeholder. No anatomical validation or clinical approval. |
-| Weeks 3–19 and 21–40 | Original LittleWithin procedural figures built at runtime by `src/components/ProceduralFigure.tsx` from the per-week parameters in `src/data/stages.ts` | Illustrative placeholders. Stylized proportions only; no anatomical validation or clinical approval. |
+| `public/weeks/week-NN-{front,quarter,side,back}.webp`, weeks 03–40 | The four views (front, left side, back, three-quarter) from each week's fetal development reference sheet. Supplied by the project owner as a 39-page PDF of AI-generated reference sheets (Google Gemini); the project owner states they hold a license to use these images. Week 8 instead comes from a separate week 8 sheet the project owner supplied as an image. Each figure was cropped from its sheet, the surrounding paper set to pure white (scale bars and labels removed), and saved as a 720 × 720 WebP. The viewer blends the white away with a CSS multiply blend on a light background. These are what the viewer shows. | Illustrative only. Not reviewed against clinical references or approved. Keep the license record with the project owner. Ship revised images under a new cache name in `scripts/service-worker.js` (`littlewithin-weeks-v1`) so cached copies are replaced. |
 | `public/icons/*.png` | Original LittleWithin sprout generated using Pillow and `scripts/generate-icons.py` | Includes general-purpose and maskable icons. |
 | DM Sans and Fraunces | Fontsource packages `@fontsource-variable/dm-sans` and `@fontsource-variable/fraunces` | SIL Open Font License 1.1. WOFF2 files are self-hosted. `public/fonts/dm-sans.woff2` is a copy used by the sign-in iframe stylesheet. |
 
-The sculpture was assembled from original parametric forms. It uses no meshes, textures, or other material from a reference game, generic adult model, or newborn model.
+## Replace or add a week illustration
 
-## Introduce a new stage
+1. Record authorship, source, exact license terms, attribution, and allowed redistribution. Keep the source sheet or a documented source link.
+2. Document the gestational dating convention, anatomical review, and known limitations. Keep the "illustrative" label until review is complete.
+3. Provide all four views (front, three-quarter, side, back) as `public/weeks/week-NN-{view}.webp`: the figure centered on pure white, about 720 × 720, with no labels or scale bars.
+4. Change the cache name in `scripts/service-worker.js` (`littlewithin-weeks-v1`) so cached copies of the old images are replaced.
+5. Check the week in the viewer from every angle, and run the unit and browser tests.
 
-1. Record asset authorship, original source, exact license terms, attribution, and allowed redistribution. Keep the editable source or a documented source link. Preserve required notices in the release.
-2. Document the gestational dating convention, appropriate stage, anatomical review, framing, and known limitations. Keep a placeholder label until review is complete.
-3. Export a self-contained GLB with glTF 2.0 materials. Normalize units, facing, and origin for the viewer; verify appearance and camera clearance through a full rotation.
-4. Add the exact stage to the catalog. Verify first load, offline cache, and fallbacks. Use versioned filenames for revised models so cached copies never replace a new release.
-5. Prefer embedded textures and optimized geometry. Test authored skeletal animation and morph targets on target devices. Compatible transitions require agreed skeletons, named targets, stable units, and their own tests.
-
-Blender and Pillow are only needed when regenerating assets. The frontend build uses the checked-in binary files.
+Pillow is only needed when regenerating the icons. The frontend build uses the checked-in image files.

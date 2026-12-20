@@ -9,7 +9,7 @@
 ## Next milestone
 
 - Verify each educational summary, measurement convention, and source against the current references. Record a qualified clinical review before presenting the content as reviewed.
-- Commission or source licensed, stage-specific models. Start with representative milestones and have their development, proportions, and labeling reviewed before publication.
-- Measure model startup time, frame rate, and memory on actual iOS, Android, and desktop hardware. Set a per-model transfer budget and evaluate versioned compressed GLB assets.
+- Commission or source licensed, stage-specific illustrations. Start with representative milestones and have their development, proportions, and labeling reviewed before publication.
+- Measure image load time and memory on actual iOS, Android, and desktop hardware. Set a per-week transfer budget and evaluate responsive image sizes for small screens.
 - Expand manual accessibility and installability checks across browsers. Exercise both mouse and touch camera interaction and offline updates across app releases.
 - Verify the static build in an approved Slate deployment. Evaluate Stratus if the size or number of assets warrants separate hosting.

@@ -1,8 +1,8 @@
 const shellFiles = /* SHELL_FILES */ null
 const shell = 'littlewithin-shell-' + (/* BUILD_VERSION */ null)
-const models = 'littlewithin-models-v1'
-const modelLimit = 4
-const modelBytesLimit = 12 * 1024 * 1024
+const weekImages = 'littlewithin-weeks-v1'
+// Four views per week; keep roughly the last dozen weeks a visitor opened.
+const weekImageLimit = 48
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(shell).then((cache) => cache.addAll(shellFiles)))
@@ -11,7 +11,8 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys()
-    await Promise.all(keys.filter((key) => key.startsWith('littlewithin-shell-') && key !== shell)
+    await Promise.all(keys.filter((key) => (key.startsWith('littlewithin-shell-') && key !== shell)
+      || key === 'littlewithin-models-v1')
       .map((key) => caches.delete(key)))
     await self.clients.claim()
   })())
@@ -30,22 +31,16 @@ async function navigate() {
   return (await cache.match('/index.html')) || fetch('/')
 }
 
-let modelWrites = Promise.resolve()
+let weekImageWrites = Promise.resolve()
 
-async function saveModel(cache, request, response) {
+async function saveWeekImage(cache, request, response) {
   try {
-    const length = Number(response.headers.get('content-length'))
-    if (length > modelBytesLimit) return
-    const contents = await response.arrayBuffer()
-    if (contents.byteLength > modelBytesLimit) return
-    if (contents.byteLength < 12 || new DataView(contents).getUint32(0, true) !== 0x46546c67) return
-    await cache.put(request, new Response(contents, {
-      headers: { 'content-type': 'model/gltf-binary' },
-    }))
+    if (!response.headers.get('content-type')?.startsWith('image/')) return
+    await cache.put(request, response)
     const keys = await cache.keys()
-    await Promise.all(keys.slice(0, Math.max(0, keys.length - modelLimit)).map((key) => cache.delete(key)))
+    await Promise.all(keys.slice(0, Math.max(0, keys.length - weekImageLimit)).map((key) => cache.delete(key)))
   } catch {
-    // Storage quota and cache denial do not prevent an online model load.
+    // Storage quota and cache denial do not prevent an online image load.
   }
 }
 
@@ -54,9 +49,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
   if (request.method !== 'GET' || url.origin !== self.location.origin) return
 
-  if (/^\/models\/[^/]+\.glb$/.test(url.pathname) && !request.headers.has('range')) {
+  if (/^\/weeks\/week-\d{2}-[a-z]+\.webp$/.test(url.pathname)) {
     const load = (async () => {
-      const cache = await caches.open(models)
+      const cache = await caches.open(weekImages)
       const cached = await cache.match(request)
       if (cached) return { response: cached }
       const response = await fetch(request)
@@ -65,8 +60,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(load.then(({ response }) => response))
     event.waitUntil(load.then(({ cache, copy }) => {
       if (!copy) return
-      modelWrites = modelWrites.then(() => saveModel(cache, request, copy))
-      return modelWrites
+      weekImageWrites = weekImageWrites.then(() => saveWeekImage(cache, request, copy))
+      return weekImageWrites
     }).catch(() => {}))
   } else if (request.mode === 'navigate' && url.pathname === '/') {
     event.respondWith(navigate())

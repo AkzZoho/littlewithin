@@ -2,7 +2,7 @@
   "id": "/",
   "name": "LittleWithin — A little life. A beautiful journey.",
   "short_name": "LittleWithin",
-  "description": "A free, private pregnancy companion with an interactive 3D illustration and a week-by-week timeline.",
+  "description": "A free, private pregnancy companion with week-by-week illustrations from four angles and a pregnancy timeline.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

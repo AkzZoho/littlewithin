@@ -233,7 +233,7 @@ export default function App() {
             <div className="detail-label">DEVELOPMENT</div>
             <h3>{current.title}</h3>
             <p>{current.description}</p>
-            <a className="text-button" href="#viewer"><ArrowLeft size={15} /> Back to the 3D viewer</a>
+            <a className="text-button" href="#viewer"><ArrowLeft size={15} /> Back to the viewer</a>
           </article>
           <article className="detail-card growth-card">
             <span className="card-icon"><Ruler size={19} /></span>
