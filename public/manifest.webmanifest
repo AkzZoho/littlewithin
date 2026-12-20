@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "LittleWithin — A little life. A beautiful journey.",
+  "short_name": "LittleWithin",
+  "description": "A free, private pregnancy companion with week-by-week illustrations from four angles and a pregnancy timeline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fcf9f7",
+  "theme_color": "#fcf9f7",
+  "lang": "en",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
